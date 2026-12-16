@@ -232,8 +232,14 @@ def register(mcp: FastMCP, settings: Settings, client: httpx.AsyncClient) -> Non
                 "Raise AUTO_ONTOLOGY_MCP_CHAT_TIMEOUT_S, or ask a narrower question."
             ) from exc
         except httpx.HTTPError as exc:
+            # The address actually dialled may be an internal one: it goes to
+            # the server log, and the caller sees the public address only.
+            logger.warning(
+                "Could not reach Auto Ontology at %s: %s", settings.upstream_url, exc
+            )
             raise ToolError(
-                f"Could not reach Auto Ontology at {settings.upstream_url}: {exc}"
+                f"Could not reach Auto Ontology at {settings.api_url} "
+                f"({type(exc).__name__})."
             ) from exc
 
         if answer is None:
