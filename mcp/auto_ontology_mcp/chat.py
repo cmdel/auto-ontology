@@ -233,7 +233,7 @@ def register(mcp: FastMCP, settings: Settings, client: httpx.AsyncClient) -> Non
             ) from exc
         except httpx.HTTPError as exc:
             raise ToolError(
-                f"Could not reach Auto Ontology at {settings.api_url}: {exc}"
+                f"Could not reach Auto Ontology at {settings.upstream_url}: {exc}"
             ) from exc
 
         if answer is None:
